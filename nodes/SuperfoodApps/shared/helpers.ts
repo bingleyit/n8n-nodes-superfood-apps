@@ -20,6 +20,10 @@ export interface ApiField {
 	name: string;
 	type: ApiFieldType;
 	note?: string;
+	/** Worked out by the API from other tables (a linked record's name, a
+	 *  person's company roles): returned on every record, never a filter or
+	 *  a write. Absent on older deployments. */
+	computed?: boolean;
 }
 
 export interface ApiWrites {
@@ -163,10 +167,12 @@ export function tableOptions(tables: ApiTable[], filter: (t: ApiTable) => boolea
 
 const FILTERABLE: ReadonlySet<ApiFieldType> = new Set(['uuid', 'text', 'number', 'boolean', 'date', 'datetime']);
 
-/** Fields the list endpoint can filter on (exact match). */
+/** Fields the list endpoint can filter on (exact match). Computed fields
+ *  (category_name beside category_id and the like) are left out: the API
+ *  answers a 400 for them, so filter on the id field instead. */
 export function filterFieldOptions(t: ApiTable): INodePropertyOptions[] {
 	return t.fields
-		.filter((f) => FILTERABLE.has(f.type))
+		.filter((f) => FILTERABLE.has(f.type) && !f.computed)
 		.map((f) => ({ name: humanize(f.name), value: f.name, description: f.note ?? `${f.type} field` }));
 }
 
