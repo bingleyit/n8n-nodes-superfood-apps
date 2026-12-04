@@ -168,6 +168,24 @@
      "computed": true
     },
     {
+     "name": "min_weight_wrap_g",
+     "type": "number",
+     "note": "Minimum weight at wrap in grams (Key details, Warehouse)",
+     "computed": true
+    },
+    {
+     "name": "is_archived",
+     "type": "boolean",
+     "note": "True once the product is archived",
+     "computed": true
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "note": "Active or Archived, from the archived state",
+     "computed": true
+    },
+    {
      "name": "product_photo",
      "type": "text",
      "note": "Image URL"
