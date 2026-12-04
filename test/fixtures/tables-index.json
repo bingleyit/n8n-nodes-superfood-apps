@@ -102,6 +102,26 @@
      "type": "number"
     },
     {
+     "name": "price_tier_6",
+     "type": "number"
+    },
+    {
+     "name": "price_tier_7",
+     "type": "number"
+    },
+    {
+     "name": "price_tier_8",
+     "type": "number"
+    },
+    {
+     "name": "price_tier_9",
+     "type": "number"
+    },
+    {
+     "name": "price_tier_10",
+     "type": "number"
+    },
+    {
      "name": "rrp_tier_1",
      "type": "number"
     },
@@ -111,6 +131,34 @@
     },
     {
      "name": "rrp_tier_3",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_4",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_5",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_6",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_7",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_8",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_9",
+     "type": "number"
+    },
+    {
+     "name": "rrp_tier_10",
      "type": "number"
     },
     {
@@ -191,9 +239,50 @@
      "note": "Image URL"
     },
     {
+     "name": "files",
+     "type": "json",
+     "note": "Files on the product (name and URL)"
+    },
+    {
      "name": "custom",
      "type": "json",
      "note": "Your custom fields, keyed by field id"
+    },
+    {
+     "name": "label",
+     "type": "json",
+     "note": "Key details and label values: storage, directions, may contain, country of origin, shelf life, servings, quality, certifications, packaging and the rest"
+    },
+    {
+     "name": "label_computed",
+     "type": "json",
+     "note": "Ingredients, allergens and nutrition as last worked out from the recipe"
+    },
+    {
+     "name": "label_computed_at",
+     "type": "datetime"
+    },
+    {
+     "name": "synced_from",
+     "type": "text",
+     "note": "The tool the product syncs from (Unleashed, MRPeasy and so on)"
+    },
+    {
+     "name": "external_id",
+     "type": "text",
+     "note": "The product id in that tool"
+    },
+    {
+     "name": "synced_at",
+     "type": "datetime"
+    },
+    {
+     "name": "ordermentum_id",
+     "type": "text"
+    },
+    {
+     "name": "ordermentum_synced_at",
+     "type": "datetime"
     },
     {
      "name": "created_at",
