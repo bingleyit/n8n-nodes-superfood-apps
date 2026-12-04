@@ -65,6 +65,24 @@ test('filter fields leave out JSON and list fields', () => {
 	assert.ok(!opts.find((o) => o.value === 'custom'));
 });
 
+test('filter fields leave out computed name fields but keep their ids', () => {
+	const opts = h.filterFieldOptions(table('products'));
+	assert.ok(opts.find((o) => o.value === 'category_id'));
+	for (const name of ['category_name', 'site_name', 'brand']) assert.ok(!opts.find((o) => o.value === name), name);
+	const every = tablesIndex.data.flatMap((t) => h.filterFieldOptions(t).map((o) => [t, o.value]));
+	assert.deepEqual(every.filter(([t, v]) => t.fields.find((f) => f.name === v).computed).map(([t, v]) => `${t.key}.${v}`), []);
+});
+
+test('computed fields are never offered for a write', () => {
+	for (const t of tablesIndex.data) {
+		if (!t.writes) continue;
+		for (const mode of ['create', 'update']) {
+			const ids = h.writeMapperFields(t, mode).map((f) => f.id);
+			assert.deepEqual(ids.filter((id) => t.fields.find((f) => f.name === id)?.computed), [], `${t.key} ${mode}`);
+		}
+	}
+});
+
 test('cleanWriteBody keeps allowed keys, parses JSON fields and skips empties', () => {
 	const t = table('complaints');
 	const types = h.fieldTypes(t);

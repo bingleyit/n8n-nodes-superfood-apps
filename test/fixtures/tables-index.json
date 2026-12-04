@@ -146,8 +146,26 @@
      "type": "uuid"
     },
     {
+     "name": "category_name",
+     "type": "text",
+     "note": "The name of the category in category_id",
+     "computed": true
+    },
+    {
      "name": "site_id",
      "type": "uuid"
+    },
+    {
+     "name": "site_name",
+     "type": "text",
+     "note": "The name of the site in site_id",
+     "computed": true
+    },
+    {
+     "name": "brand",
+     "type": "text",
+     "note": "The brand set on the product (Products, Brands)",
+     "computed": true
     },
     {
      "name": "product_photo",
@@ -237,6 +255,12 @@
     {
      "name": "sub_recipe_id",
      "type": "uuid"
+    },
+    {
+     "name": "sub_recipe_name",
+     "type": "text",
+     "note": "The name of the recipe in sub_recipe_id",
+     "computed": true
     },
     {
      "name": "is_archived",
@@ -336,6 +360,12 @@
      "type": "uuid"
     },
     {
+     "name": "product_name",
+     "type": "text",
+     "note": "The name of the product in product_id",
+     "computed": true
+    },
+    {
      "name": "product_text",
      "type": "text"
     },
@@ -350,6 +380,12 @@
     {
      "name": "asset_ids",
      "type": "list"
+    },
+    {
+     "name": "asset_names",
+     "type": "list",
+     "note": "The names of the assets in asset_ids, in the same order",
+     "computed": true
     },
     {
      "name": "notes",
@@ -423,8 +459,20 @@
      "type": "uuid"
     },
     {
+     "name": "account_name",
+     "type": "text",
+     "note": "The name of the account in account_id",
+     "computed": true
+    },
+    {
      "name": "master_store_id",
      "type": "uuid"
+    },
+    {
+     "name": "master_store_name",
+     "type": "text",
+     "note": "The name of the store in master_store_id (the Superfood store list)",
+     "computed": true
     },
     {
      "name": "phone",
@@ -467,6 +515,12 @@
      "type": "uuid"
     },
     {
+     "name": "account_manager_name",
+     "type": "text",
+     "note": "The name of the staff member in account_manager_id",
+     "computed": true
+    },
+    {
      "name": "sales_12m",
      "type": "number"
     },
@@ -501,7 +555,7 @@
    "key": "promotions",
    "label": "Promotions",
    "group": "Sales",
-   "description": "PromoPlan promotions: dates, retailer, status, spend and results.",
+   "description": "Promotions from the Promotions area: dates, retailer, status, spend and results.",
    "changed_field": "updated_at",
    "fields": [
     {
@@ -534,8 +588,20 @@
      "type": "uuid"
     },
     {
+     "name": "account_name",
+     "type": "text",
+     "note": "The name of the account in account_id",
+     "computed": true
+    },
+    {
      "name": "customer_id",
      "type": "uuid"
+    },
+    {
+     "name": "customer_name",
+     "type": "text",
+     "note": "The name of the store or customer in customer_id",
+     "computed": true
     },
     {
      "name": "in_store_start",
@@ -588,6 +654,12 @@
     {
      "name": "budget_id",
      "type": "uuid"
+    },
+    {
+     "name": "budget_name",
+     "type": "text",
+     "note": "The name of the budget in budget_id",
+     "computed": true
     },
     {
      "name": "series_id",
@@ -770,6 +842,12 @@
      "type": "text"
     },
     {
+     "name": "form_name",
+     "type": "text",
+     "note": "The name of the form in form_id",
+     "computed": true
+    },
+    {
      "name": "submission_name",
      "type": "text"
     },
@@ -829,6 +907,12 @@
     {
      "name": "site_id",
      "type": "uuid"
+    },
+    {
+     "name": "site_name",
+     "type": "text",
+     "note": "The name of the site in site_id",
+     "computed": true
     }
    ],
    "writes": null
@@ -890,6 +974,12 @@
     {
      "name": "register_id",
      "type": "uuid"
+    },
+    {
+     "name": "register_name",
+     "type": "text",
+     "note": "The name of the register in register_id",
+     "computed": true
     },
     {
      "name": "data",
@@ -982,6 +1072,12 @@
      "type": "uuid"
     },
     {
+     "name": "product_name",
+     "type": "text",
+     "note": "The name of the product in product_id",
+     "computed": true
+    },
+    {
      "name": "product_text",
      "type": "text"
     },
@@ -1044,6 +1140,12 @@
     {
      "name": "ncr_id",
      "type": "uuid"
+    },
+    {
+     "name": "ncr_number",
+     "type": "number",
+     "note": "The number of the NCR in ncr_id",
+     "computed": true
     },
     {
      "name": "custom",
@@ -1161,6 +1263,12 @@
     {
      "name": "complaint_id",
      "type": "uuid"
+    },
+    {
+     "name": "complaint_number",
+     "type": "number",
+     "note": "The number of the complaint in complaint_id",
+     "computed": true
     },
     {
      "name": "custom",
@@ -1435,6 +1543,12 @@
      "type": "list"
     },
     {
+     "name": "supplier_names",
+     "type": "list",
+     "note": "The names of the suppliers in supplier_ids, in the same order",
+     "computed": true
+    },
+    {
      "name": "archived_at",
      "type": "datetime"
     },
@@ -1502,8 +1616,20 @@
      "type": "uuid"
     },
     {
+     "name": "asset_name",
+     "type": "text",
+     "note": "The name of the asset in asset_id",
+     "computed": true
+    },
+    {
      "name": "supplier_id",
      "type": "uuid"
+    },
+    {
+     "name": "supplier_name",
+     "type": "text",
+     "note": "The name of the supplier in supplier_id",
+     "computed": true
     },
     {
      "name": "pm_schedule_id",
@@ -1602,6 +1728,12 @@
      "type": "uuid"
     },
     {
+     "name": "asset_name",
+     "type": "text",
+     "note": "The name of the asset in asset_id",
+     "computed": true
+    },
+    {
      "name": "frequency",
      "type": "text"
     },
@@ -1624,6 +1756,12 @@
     {
      "name": "default_supplier_id",
      "type": "uuid"
+    },
+    {
+     "name": "default_supplier_name",
+     "type": "text",
+     "note": "The name of the supplier in default_supplier_id",
+     "computed": true
     },
     {
      "name": "is_active",
@@ -1696,6 +1834,12 @@
     {
      "name": "supplier_id",
      "type": "uuid"
+    },
+    {
+     "name": "supplier_name",
+     "type": "text",
+     "note": "The name of the supplier in supplier_id",
+     "computed": true
     },
     {
      "name": "notes",
@@ -1828,6 +1972,12 @@
      "note": "The check-in point"
     },
     {
+     "name": "register_name",
+     "type": "text",
+     "note": "The name of the check-in point in register_id",
+     "computed": true
+    },
+    {
      "name": "visitor_name",
      "type": "text"
     },
@@ -1875,7 +2025,7 @@
    "key": "staff",
    "label": "Staff",
    "group": "People",
-   "description": "The staff register: names, contact details, role, staff ID and member type.",
+   "description": "The staff register: names, contact details, app access level, company roles, staff ID and member type.",
    "changed_field": "updated_at",
    "fields": [
     {
@@ -1912,7 +2062,14 @@
     },
     {
      "name": "role",
-     "type": "text"
+     "type": "text",
+     "note": "App access level: user, admin or none. Not the company role"
+    },
+    {
+     "name": "company_roles",
+     "type": "list",
+     "note": "Names of the company roles this person holds, A to Z. Empty when they hold none",
+     "computed": true
     },
     {
      "name": "member_type",
@@ -1983,6 +2140,12 @@
     {
      "name": "memo_id",
      "type": "uuid"
+    },
+    {
+     "name": "memo_name",
+     "type": "text",
+     "note": "The name of the memo in memo_id",
+     "computed": true
     },
     {
      "name": "submission_id",

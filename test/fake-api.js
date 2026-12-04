@@ -96,6 +96,7 @@ function createFakeApi(opts = {}) {
 			if (RESERVED.has(name)) continue;
 			const fd = t.fields.find((f) => f.name === name);
 			if (!fd) return json(400, { error: `\`${name}\` is not a field of ${t.key}.` });
+			if (fd.computed) return json(400, { error: `\`${name}\` is worked out from other tables and cannot be filtered on.` });
 			if (!FILTERABLE.has(fd.type)) return json(400, { error: `\`${name}\` is a ${fd.type} field and cannot be filtered on.` });
 			filters.push([name, value === 'null' ? null : value]);
 		}

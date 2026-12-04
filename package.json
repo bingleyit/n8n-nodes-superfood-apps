@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-superfood-apps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for Superfood Apps: read and write records, submit forms, send custom app data, and trigger workflows on new or changed records.",
   "license": "MIT",
   "homepage": "https://github.com/bingleyit/n8n-nodes-superfood-apps#readme",

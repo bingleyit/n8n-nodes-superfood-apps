@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- Record filters (Get Many and the trigger) no longer offer the API's computed fields, such as `category_name` beside `category_id` or a person's `company_roles`. The API refuses a filter on them, so filter on the id field instead. The fields themselves still come back on every record.
+- Tests: the table fixture is regenerated from the app catalogue (Superfood v14.98), and the in-memory API refuses a filter on a computed field the way the real one does.
+
 ## 0.1.0 (2026-11-06)
 
 First version, for self-hosted n8n.
